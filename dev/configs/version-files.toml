@@ -30,6 +30,10 @@ pattern = "version = \"{VER}\""
 file = "docs/pages/a-step-by-step/1-configuration.md"
 pattern = "version = \"{VER}\""
 
+[[file]]
+file = "docs/_zh_CN/pages/a-step-by-step/5-argument-parse/1-arg-picker.md"
+pattern = "version = \"{VER}\""
+
 # Version references in web pages
 
 [[file]]
