@@ -145,7 +145,7 @@
             // Terminal/diff blocks: each line is an element (and new lines
             // appear while the demo plays), so resolve the target line and
             // its index from the real rectangles.
-            var lines = pre.querySelectorAll(".shell-sim-line, .diff-line");
+            var lines = pre.querySelectorAll(".shell-sim-line, .diff-line, .code-line");
             if (lines.length) {
                 var target = lines[0];
                 var targetIndex = 0;

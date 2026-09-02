@@ -33,15 +33,27 @@
 
     <body>
         <nav>
-            <a
-                href="#"
-                onclick="
-                    toggleTheme();
-                    return false;
-                "
-                >🌗 主题</a
-            >
-            <a href="../index.html"><b>English Docs</b></a>
+            <a href="../../index.html" class="logo">
+                <img src="../res/icon.png" alt="Mingling icon" width="28" height="28" />
+                Mìng Lìng
+            </a>
+            <div class="nav-links">
+                <a
+                    href="#"
+                    onclick="
+                        toggleTheme();
+                        return false;
+                    "
+                    >🌗 主题</a
+                >
+                <a href="../index.html"><b>English Docs</b></a>
+                <a
+                    href="https://github.com/mingling-rs/mingling"
+                    target="_blank"
+                    class="btn-nav"
+                    >mingling-rs/mingling</a
+                >
+            </div>
         </nav>
         <div id="app"></div>
 
@@ -56,7 +68,7 @@
                 auto2top: true,
                 loadSidebar: true,
                 maxLevel: 0,
-                subMaxLevel: 0,
+                subMaxLevel: 2,
                 search: {
                     placeholder: "Search",
                     noData: "No matches found.",
@@ -67,13 +79,12 @@
                 },
                 plugins: [
                     function (hook) {
+                        // @@@ lines are kept in the rendered markdown so the
+                        // code-block toolbar can offer a "show hidden lines"
+                        // toggle; docs/scripts/code-line-numbers.js marks them
+                        // hidden (and strips the @@@ prefix) after rendering.
                         hook.beforeEach(function (content) {
-                            return content
-                                .split("\n")
-                                .filter(function (line) {
-                                    return !line.startsWith("@@@");
-                                })
-                                .join("\n");
+                            return content;
                         });
                     },
                     [
@@ -110,7 +121,9 @@
         <script src="../scripts/docsify-plugin-not-verified.js"></script>
         <script src="../scripts/docsify-plugin-diff.js"></script>
         <script src="../scripts/docsify-plugin-line-highlight.js"></script>
+        <script src="../scripts/code-line-numbers.js"></script>
 
+        <script src="../scripts/code-line-stripes.js"></script>
         <script src="../scripts/day-night-switch.js"></script>
         <script src="../scripts/cursor-effects.js"></script>
     </body>

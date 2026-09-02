@@ -39,10 +39,10 @@
 /* Diff view (any_lang,diff blocks) — theme-tinted: vermilion for removals,
    gold for additions */
 .diff-del {
-    background-color: rgba(184, 53, 45, 0.2);
+    background-color: rgba(184, 53, 45, 0.1);
 }
 .diff-add {
-    background-color: rgba(76, 160, 105, 0.18);
+    background-color: rgba(56, 180, 90, 0.32);
 }
 /* Diff line symbol tokens (();, ::, -> ...) take the line's bright color */
 .diff-line.diff-del .token.punctuation,
@@ -66,16 +66,17 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-/* Cursor glow + click ink-drop effects (inverted-color block for light) */
+/* Cursor glow + click ink-drop effects (soft warm glow for light; no negative over text) */
 .cursor-dot {
-    width: 130px;
-    height: 130px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
-    /* Chromium loses border-radius in the mix-blend-mode layer, so force the
-       round clip; otherwise the inverted area renders as a square. */
-    clip-path: circle(50%);
-    background: #fff;
-    mix-blend-mode: exclusion;
+    background: radial-gradient(
+        circle,
+        rgba(184, 148, 62, 0.08) 0%,
+        rgba(184, 148, 62, 0.03) 45%,
+        transparent 70%
+    );
 }
 .ink-drop {
     width: 640px;
@@ -1015,4 +1016,311 @@ section.cover blockquote > p > a {
 }
 section.cover blockquote > p > a:hover {
     color: #b8943e;
+}
+
+/* ── Mermaid diagrams (light) ── */
+.markdown-section .mermaid,
+.mermaid {
+    text-align: center;
+    margin: 1.2em 0;
+    overflow-x: auto;
+    font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
+}
+.mermaid svg {
+    background: transparent;
+    max-width: 100%;
+}
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon,
+.mermaid .node path,
+.mermaid .cluster rect {
+    fill: #f5ede0 !important;
+    stroke: #b8943e !important;
+    stroke-width: 1.2px;
+}
+.mermaid .nodeLabel,
+.mermaid .edgeLabel,
+.mermaid .cluster-label {
+    font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
+    color: #3a2a1a !important;
+    fill: #3a2a1a !important;
+}
+.mermaid .edgePath .path {
+    stroke: #9a8a7a !important;
+    stroke-width: 1.4px;
+}
+.mermaid .edgeLabel {
+    background-color: rgba(245, 237, 224, 0.92);
+}
+.mermaid .marker {
+    fill: #9a8a7a !important;
+    stroke: #9a8a7a !important;
+}
+
+/* Mermaid flowchart node hover (light) */
+.mermaid .node {
+    transition: translate 0.15s ease, fill 0.15s ease;
+}
+.mermaid .node:hover {
+    translate: 0 -3px;
+}
+.mermaid .node:hover rect,
+.mermaid .node:hover circle,
+.mermaid .node:hover ellipse,
+.mermaid .node:hover polygon,
+.mermaid .node:hover path {
+    fill: #d4a84b !important;
+    stroke: #b8943e !important;
+}
+.mermaid .node:hover .nodeLabel {
+    color: #1a1410 !important;
+    fill: #1a1410 !important;
+}
+/* Alternating line shading inside code blocks (light) — full-bleed */
+.markdown-section pre {
+    --code-stripe: rgba(58, 42, 26, 0.06);
+    --code-line-height: 1.7em;
+    --code-padding-top: 1rem;
+    background-color: #f0e8d8;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        var(--code-stripe) 0,
+        var(--code-stripe) var(--code-line-height),
+        transparent var(--code-line-height),
+        transparent calc(var(--code-line-height) * 2)
+    );
+    background-position: 0 var(--code-padding-top);
+    background-repeat: repeat;
+}
+
+/* Code-block line numbers (light) */
+.code-line {
+    display: block;
+    white-space: pre;
+    min-height: 1.8em;
+}
+.code-sign,
+.code-ln {
+    -webkit-user-select: none;
+    user-select: none;
+}
+.code-sign {
+    display: inline-block;
+    width: 1.6ch;
+    text-align: center;
+}
+.code-ln {
+    display: inline-block;
+    min-width: 3ch;
+    margin-right: 1.2ch;
+    text-align: right;
+    color: #b8943e;
+}
+.diff-line.diff-del .code-sign {
+    color: #e0302a;
+}
+.diff-line.diff-add .code-sign {
+    color: #1f9d55;
+}
+
+/* Diff deleted lines should not be selectable (so copy/select skips them) */
+.diff-line.diff-del {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Code block hover shadow (light) */
+.markdown-section pre {
+    transition: box-shadow 0.2s ease;
+}
+.markdown-section pre:hover {
+    box-shadow: 0 6px 20px rgba(58, 42, 26, 0.2);
+}
+
+/* Code block toolbar + hidden lines (light) */
+.code-block-toolbar {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    display: flex;
+    gap: 0.25rem;
+    z-index: 5;
+}
+.code-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border: 1px solid #d4c8b8;
+    border-radius: 3px;
+    background: rgba(245, 237, 224, 0.85);
+    color: #3a2a1a;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.code-tool-btn:hover {
+    background: #b8943e;
+    color: #1a1410;
+}
+.code-tool-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+.code-hidden {
+    display: none !important;
+}
+.show-hidden .code-hidden {
+    display: block !important;
+}
+.code-hidden,
+.code-hidden .code-sign {
+    color: #9a8a7a;
+}
+
+/* Small vertical accent bar on diff lines (light) */
+.diff-line.diff-del {
+    box-shadow: inset 3px 0 0 #e0302a;
+}
+.diff-line.diff-add {
+    box-shadow: inset 3px 0 0 #1f9d55;
+}
+
+/* Hide scrollbars but keep scrolling */
+.sidebar,
+.sidebar-nav,
+.markdown-section pre,
+.markdown-section pre > code {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar,
+.markdown-section pre::-webkit-scrollbar,
+.markdown-section pre > code::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+/* Homepage-style top navigation for docs */
+body > nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    background: rgba(245, 237, 224, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(58, 42, 26, 0.12);
+}
+body > nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #3a2a1a;
+}
+body > nav .logo img {
+    width: 28px;
+    height: 28px;
+}
+body > nav .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    font-size: 0.9rem;
+}
+body > nav .nav-links a {
+    color: #6a5a4a;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+body > nav .nav-links a:hover {
+    color: #b8943e;
+}
+/* GitHub corner replaced by nav link */
+.github-corner {
+    display: none !important;
+}
+
+/* Keep top nav always on top; shift sidebar/content below it */
+body > nav {
+    height: 60px;
+}
+.sidebar {
+    top: 60px !important;
+}
+.content {
+    padding-top: 60px !important;
+}
+
+/* Force top nav flush to viewport */
+body > nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Homepage-style pill button in docs top nav */
+body > nav .nav-links .btn-nav {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border: 1px solid #b8943e;
+    border-radius: 20px;
+    color: #b8943e;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background 0.2s, color 0.2s;
+}
+body > nav .nav-links .btn-nav:hover {
+    background: #b8943e;
+    color: #1a1410;
+}
+
+/* Sidebar right seam — attached to scrolling nav so it spans full content */
+.sidebar {
+    border-right: none;
+}
+.sidebar .sidebar-nav {
+    border-right: 1px solid;
+    border-image: repeating-linear-gradient(
+        to bottom,
+        rgba(58, 42, 26, 0.3) 0,
+        rgba(58, 42, 26, 0.3) 4px,
+        transparent 4px,
+        transparent 9px
+    ) 1;
+}
+
+
+
+/* Mermaid edge label text must follow the light text color */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel .label,
+.mermaid .edgeLabel text,
+.mermaid .edgeLabel span {
+    color: #3a2a1a !important;
+    fill: #3a2a1a !important;
+}
+
+/* Mermaid edge label background should follow the light theme */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel rect,
+.mermaid .edgeLabel .label rect {
+    background-color: rgba(245, 237, 224, 0.95) !important;
+    fill: rgba(245, 237, 224, 0.95) !important;
 }

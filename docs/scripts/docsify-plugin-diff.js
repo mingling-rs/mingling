@@ -158,6 +158,9 @@
         // block spans would add a phantom half-line at the end.
         ".diff-block code{display:block;}",
         ".diff-line{display:block;white-space:pre;min-height:1.8em;}",
+        // Full-bleed diff line backgrounds: stretch each line horizontally so
+        // red/green highlights run edge-to-edge like the zebra stripes.
+        ".diff-line{margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:1rem;}",
     ].join("\n");
 
     function injectCSS() {
