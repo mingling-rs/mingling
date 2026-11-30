@@ -42,7 +42,7 @@ pub fn git_unlock(args: Entry) -> Next {
     let based_on_dirty =
         std::fs::read_to_string(LOCK_FILE).is_ok_and(|content| content.trim() == "true");
 
-    if dirty && *args.pick(&arg![show_diff: Flag]).unwrap() {
+    if dirty && *args.pick(arg![show_diff: Flag]).unwrap() {
         show_diff();
     }
 
