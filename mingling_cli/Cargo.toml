@@ -1,6 +1,6 @@
 [package]
 name = "mingling-cli"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/mingling-rs/mingling/tree/main/mingling_cli"
@@ -21,12 +21,7 @@ path = "src/bin/cli.rs"
 
 [dependencies.mingling]
 path = "../mingling"
-features = [
-    "picker",
-    "pathf",
-    "async",
-    "comp",
-]
+features = ["picker", "pathf", "async", "comp"]
 
 [dependencies]
 
@@ -59,7 +54,10 @@ just_template = "0.2.1"
 sha2 = "0.10"
 
 # Self-update
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip"] }
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "gzip",
+] }
 indicatif = "0.18"
 tar = "0.4"
 flate2 = "1"

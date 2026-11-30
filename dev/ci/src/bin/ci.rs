@@ -11,8 +11,8 @@ async fn main() {
     let mut program = ThisProgram::new();
 
     // Plugins
-    program.with_setup(ExitCodeSetup::default());
-    program.with_setup(DirectoryEnvironmentSetup::default());
+    program.with_setup(ExitCodeSetup);
+    program.with_setup(DirectoryEnvironmentSetup);
 
     program.with_setup(HelpFlagSetup::default());
     program.with_setup(ConfirmFlagSetup::default());

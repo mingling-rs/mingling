@@ -20,3 +20,45 @@ nul
 /.zed/
 /.vscode/
 /.idea/
+
+# IDE (JetBrains)
+.idea/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Obsidian
+.obsidian
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Miscellaneous temp files
+*.tmp
+*.temp
+*~
+*.bak
+*.swp
+*.swo
+*.log
+
+# Profiling output from instrumented builds (cargo and .NET both write here)
+*.profraw

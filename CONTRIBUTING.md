@@ -175,7 +175,6 @@ No strict requirements here — just modify the relevant `*.html` files. Preview
 
 - You are free to use AI agents to assist development — no restrictions
 - **Humans are the final decision-makers**, everything is subject to human judgment
-- Please **DO NOT** leave AI instruction files like `CLAUDE.md` in the repository root. Mingling currently has no plans to introduce **Harness Engineering**
 
 ## 6. License 📖
 

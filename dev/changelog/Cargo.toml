@@ -1,0 +1,23 @@
+[package]
+name = "mingling-changelog"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# A workspace of its own, for the reason `dev/ci` states: cargo unifies a dependency's features
+# across one workspace build, and this tool needs the picker's `arg!` while the library it records
+# the history of compiles it only when a program asks for it. The alias in `.cargo/config.toml` is
+# what reaches it.
+[workspace]
+
+[dependencies]
+# The same crate the tree ships, by path: the editor is part of the tree and travels with it, so it
+# records the history of the library beside it rather than a published copy of it.
+mingling = { path = "../../mingling", default-features = false, features = [
+    "picker",
+] }
+
+# The draft's front matter is YAML, read as YAML rather than as lines so a quoted summary or a
+# folded list is read as what it says. `serde` is the derive beside it.
+serde = { version = "1.0.229", features = ["derive"] }
+serde_yaml = "0.9.34"

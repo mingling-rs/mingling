@@ -7,4 +7,8 @@ target-dir = "./.temp/target"
 ci = "run --manifest-path dev/ci/Cargo.toml --bin ci --quiet --"
 dev_tool = "run --manifest-path dev/run/Cargo.toml --quiet --bin "
 
+# The changelog editor, reached as `cargo changelog <command>`. Like `dev/ci` it is a workspace of
+# its own, because the picker's `arg!` it needs is not a feature the library ships by default.
+changelog = "run --quiet --manifest-path dev/changelog/Cargo.toml --bin mingling-changelog --"
+
 dispatch-bench = "run --release --quiet --manifest-path dev/bench/dispatch/Cargo.toml"
