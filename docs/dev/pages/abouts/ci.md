@@ -25,7 +25,7 @@ cargo ci build-check
 Run the full pipeline (lock → all checks → refresh → unlock) via the orchestration script:
 
 ```bash
-python .run/src/bin/ci.py
+python dev/run/src/bin/ci.py
 ```
  
 The script is also picked up by `run.sh`:
@@ -34,6 +34,8 @@ The script is also picked up by `run.sh`:
 ./run.sh ci
 ```
  
+An agent runs the lock free variant instead, `./run.sh ci-agent`, which does the same steps without the temporary commits and fails when the refresh steps change a file that was clean before the run.
+
 ## Commands
 
 Every CI step is one subcommand. `cargo ci` with no subcommand prints the help page.
@@ -152,7 +154,7 @@ For non-`main` branches and pull requests, `.github/workflows/ci-check-only.yml`
 
 After all checks pass, the `Deploy-Github-Pages` job:
 
-- **Runs `deploy-api-docs`**: Executes `cargo run --manifest-path .run/Cargo.toml --bin deploy-api-docs`, which reads the `[package.metadata.docs.rs]` features from `mingling/Cargo.toml` and builds the crate's documentation via `cargo doc --no-deps`. The output is placed at `docs/api-docs/`.
+- **Runs `deploy-api-docs`**: Executes `cargo run --manifest-path dev/run/Cargo.toml --bin deploy-api-docs`, which reads the `[package.metadata.docs.rs]` features from `mingling/Cargo.toml` and builds the crate's documentation via `cargo doc --no-deps`. The output is placed at `docs/api-docs/`.
 - **Deploys to GitHub Pages**: The entire repository (including the generated `docs/api-docs/`) is uploaded and published to GitHub Pages.
 
 You can view the published API documentation at:
@@ -162,5 +164,5 @@ You can view the published API documentation at:
 To generate API docs locally:
 
 ```bash
-cargo run --manifest-path .run/Cargo.toml --bin deploy-api-docs
+cargo run --manifest-path dev/run/Cargo.toml --bin deploy-api-docs
 ```

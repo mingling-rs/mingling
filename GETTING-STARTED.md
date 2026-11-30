@@ -146,7 +146,7 @@ fn handle_greet(args: EntryGreet) -> Next {
 }
 ```
 
-For more details on the Picker, see [arg-picker](https://github.com/mingling-rs/mingling/tree/main/arg_picker)
+For more details on the Picker, see [arg-picker](https://github.com/catilgrass/arg-picker)
 
 ---
 

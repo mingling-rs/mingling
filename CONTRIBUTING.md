@@ -16,8 +16,7 @@ Before contributing, we recommend reading [README](README.md) to get an overview
 | **Core library**        | `mingling_core/`     | Imported as an external dependency                                      |
 | **Macro library**       | `mingling_macros/`   | Imported as an external dependency                                      |
 | **Mingling Pathfinder** | `mingling_pathf/`    | Build-time module path resolution for types                             |
-| **Arg Picker**          | `arg_picker/`        | Mingling Arguments Parser                                               |
-| **Arg Picker Macros**   | `arg_picker_macros/` | Mingling Arguments Parser Macros                                        |
+| **Arg Picker**          | `arg-picker`         | Argument parser, taken from crates.io                                   |
 | Documents               |                      |                                                                         |
 | **Examples**            | `examples/`          | To add expected output tests, add a `test.toml` in the example's dir    |
 | **Help Documents**      | `docs/pages/`        | User-facing help documents (raw)                                        |
@@ -27,8 +26,8 @@ Before contributing, we recommend reading [README](README.md) to get an overview
 | Dev Tools               |                      |                                                                         |
 | **CI system**           | `dev/ci/`            | CI crate built on the Mingling framework, invoked via `cargo ci`        |
 | **CI configs**          | `dev/configs/`       | `ci-ignored-dirs.txt`, `verified-docs.toml`, `docs-lang.txt`            |
-| **CI orchestration**    | `.run/src/bin/ci.py` | Full pipeline script (lock → checks → refresh → unlock)                 |
-| **Development tools**   | `.run/src/bin`       | Contains scripts and Rust tools (`deploy-api-docs`, `install-mling`, …) |
+| **CI orchestration**    | `dev/run/`           | `src/bin/ci.py`, full pipeline (lock → checks → refresh → unlock)       |
+| **Development tools**   | `dev/run/`           | Scripts and Rust tools (`deploy-api-docs`, `install-mling`)             |
 | Misc                    |                      |                                                                         |
 | **Temporary files**     | `.temp/`             | Ignored by `.gitignore`                                                 |
 
@@ -48,7 +47,7 @@ first share your idea on the [Github Issue](https://github.com/mingling-rs/mingl
 ./run.sh ci
 ```
 
-If it passes locally, your changes are most likely correct. (`./run.sh ci` runs `python .run/src/bin/ci.py`,
+If it passes locally, your changes are most likely correct. (`./run.sh ci` runs `python dev/run/src/bin/ci.py`,
 which locks the workspace, runs every check and refresh step, then unlocks — the final unlock fails
 if the run left the tree dirty.)
 
@@ -142,7 +141,7 @@ No strict requirements here — just modify the relevant `*.html` files. Preview
 
 ### Dev Tool Contribution
 
-`Mingling CI` code is under strict review. If you want to improve `mingling`'s CI pipeline (`dev/ci/`) or other dev tools (under `.run/`),
+`Mingling CI` code is under strict review. If you want to improve `mingling`'s CI pipeline (`dev/ci/`) or other dev tools (under `dev/run/`),
 **please** first file an [Issue](https://github.com/mingling-rs/mingling/issues) and contact [Weicao-CatilGrass](https://github.com/Weicao-CatilGrass)!
 
 ## 3. Submission Guide 🖊

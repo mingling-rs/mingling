@@ -47,14 +47,8 @@ def main() -> int:
     root = find_repo_root()
     os.chdir(root)
 
-    # Signature banner: docs/res/ci_banner.txt, relative to this script
-    # (.run/src/bin -> four levels up is the repo root).
-    banner = (
-        Path(__file__).resolve().parent.parent.parent.parent
-        / "docs"
-        / "res"
-        / "ci_banner.txt"
-    )
+    # Signature banner, relative to the repository root the script just moved to.
+    banner = root / "docs" / "res" / "ci_banner.txt"
     try:
         print(banner.read_text(encoding="utf-8"), end="")
     except OSError:
