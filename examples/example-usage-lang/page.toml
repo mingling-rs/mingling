@@ -1,0 +1,10 @@
+[example]
+id = "example-usage-lang"
+name = "usage lang"
+icon = "📖"
+category = "ux"
+desc = """
+Demonstrates the `usage_lang` module: a `usage.help` document embedded with `include_str!` is parsed into a `UsageLang` AST and rendered from a `#[help]` function when `task --help` is invoked.
+"""
+tags = ["usage_lang", "#[help]", "include_str!", "Display"]
+files = ["src/main.rs", "usage.help", "Cargo.toml"]

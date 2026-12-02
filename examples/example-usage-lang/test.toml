@@ -1,0 +1,18 @@
+[[runs]]
+input = [ "task", "--help" ]
+
+expect.exit-code = 0
+expect.result = """Manage tasks
+
+Usage: task <SUBCOMMAND> <TITLE> [LABELS ...] [--verbose | --quiet]
+
+Flags:
+  -v, --verbose    Show detailed output
+  -q, --quiet      Suppress non-error output
+
+Subcommands:
+  add | create     Create a task
+  list             List tasks
+  remove           Delete a task
+
+Run `task --help` for more information"""

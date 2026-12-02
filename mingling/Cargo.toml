@@ -91,6 +91,7 @@ ron_serde_fmt = ["mingling_core/ron_serde_fmt"]
 
 # Experimental
 experimental = []
+usage_lang = []
 
 [dependencies]
 mingling_core = { workspace = true, default-features = true }

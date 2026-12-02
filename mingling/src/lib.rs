@@ -24,6 +24,10 @@ pub mod metadata;
 /// Support for the `OSC 9;4` protocol
 pub mod osc94;
 
+/// An abstract language for describing command usage
+#[cfg(all(feature = "experimental", feature = "usage_lang"))]
+pub mod usage_lang;
+
 mod example_docs;
 
 // Re-export Core lib
@@ -124,9 +128,9 @@ pub mod macros {
     pub use mingling_macros::suggest_enum;
 }
 
-pub use mingling_macros::Wrap;
 pub use mingling_macros::EnumTag;
 pub use mingling_macros::Grouped;
+pub use mingling_macros::Wrap;
 
 #[cfg(feature = "structural_renderer")]
 pub use mingling_macros::StructuralData;

@@ -1,0 +1,13 @@
+{task} <subcommand> <title> [labels...] [--verbose|--quiet] "Manage tasks"
+
+:FLAGS
+(-v|--verbose) "Show detailed output"
+(-q|--quiet) "Suppress non-error output"
+
+:SUBCOMMANDS
+{add|create} "Create a task"
+{list} "List tasks"
+{remove} "Delete a task"
+
+:
+"Run `task --help` for more information"
