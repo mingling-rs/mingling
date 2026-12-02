@@ -119,6 +119,17 @@ pub const MINGLING_DOCS_RS: bool = false;
 #[cfg(feature = "docs_rs")]
 #[allow(unused)]
 pub const MINGLING_DOCS_RS: bool = true;
+/// Whether the `experimental` feature is enabled
+/// Current: `disabled`
+#[cfg(not(feature = "experimental"))]
+#[allow(unused)]
+pub const MINGLING_EXPERIMENTAL: bool = false;
+
+/// Whether the `experimental` feature is enabled
+/// Current: `enabled`
+#[cfg(feature = "experimental")]
+#[allow(unused)]
+pub const MINGLING_EXPERIMENTAL: bool = true;
 /// Whether the `full` feature is enabled
 /// Current: `disabled`
 #[cfg(not(feature = "full"))]
@@ -251,6 +262,17 @@ pub const MINGLING_TOML_SERDE_FMT: bool = false;
 #[cfg(feature = "toml_serde_fmt")]
 #[allow(unused)]
 pub const MINGLING_TOML_SERDE_FMT: bool = true;
+/// Whether the `usage_lang` feature is enabled
+/// Current: `disabled`
+#[cfg(not(feature = "usage_lang"))]
+#[allow(unused)]
+pub const MINGLING_USAGE_LANG: bool = false;
+
+/// Whether the `usage_lang` feature is enabled
+/// Current: `enabled`
+#[cfg(feature = "usage_lang")]
+#[allow(unused)]
+pub const MINGLING_USAGE_LANG: bool = true;
 /// Whether the `yaml_serde_fmt` feature is enabled
 /// Current: `disabled`
 #[cfg(not(feature = "yaml_serde_fmt"))]

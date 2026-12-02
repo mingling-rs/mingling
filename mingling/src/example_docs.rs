@@ -2927,7 +2927,7 @@ pub mod example_unit_test {}
 /// edition = "2024"
 ///
 /// [dependencies]
-/// mingling = { path = "../../mingling", features = ["usage_lang"] }
+/// mingling = { path = "../../mingling", features = ["experimental", "usage_lang"] }
 ///
 /// [workspace]
 /// ```
