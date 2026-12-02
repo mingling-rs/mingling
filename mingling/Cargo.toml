@@ -14,22 +14,15 @@ repository.workspace = true
 [dev-dependencies]
 serde.workspace = true
 tokio.workspace = true
-mingling = { path = ".", features = [
-    "comp",
-    "structural_renderer",
-    "repl",
-] }
+mingling = { path = ".", features = ["comp", "structural_renderer", "repl"] }
 
 [package.metadata.docs.rs]
-rustdoc-args = ["--generate-link-to-definition", "--html-in-header", "arborium-header.html"]
-features = [
-    "docs_rs",
-    "structural_renderer",
-    "repl",
-    "comp",
-    "picker",
-    "clap",
+rustdoc-args = [
+    "--generate-link-to-definition",
+    "--html-in-header",
+    "arborium-header.html",
 ]
+features = ["docs_rs", "structural_renderer", "repl", "comp", "picker", "clap"]
 
 [features]
 
@@ -57,7 +50,11 @@ dispatch_phf = ["mingling_macros/dispatch_phf"]
 
 repl = ["mingling_core/repl", "mingling_macros/repl"]
 comp = ["mingling_core/comp", "mingling_macros/comp"]
-picker = ["mingling_core/picker", "dep:arg-picker", "arg-picker/mingling_support"]
+picker = [
+    "mingling_core/picker",
+    "dep:arg-picker",
+    "arg-picker/mingling_support",
+]
 pathf = ["mingling_macros/pathf"]
 
 structural_renderer = [
