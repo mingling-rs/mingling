@@ -89,6 +89,9 @@ yaml_serde_fmt = ["mingling_core/yaml_serde_fmt"]
 toml_serde_fmt = ["mingling_core/toml_serde_fmt"]
 ron_serde_fmt = ["mingling_core/ron_serde_fmt"]
 
+# Experimental
+experimental = []
+
 [dependencies]
 mingling_core = { workspace = true, default-features = true }
 mingling_macros = { workspace = true, default-features = true }
