@@ -15,12 +15,15 @@
   * [Dispatcher - 分发器](pages/b-concepts/1-dispatcher)
   * [Types - 类型](pages/b-concepts/2-types)
   * [Chain - 执行链](pages/b-concepts/3-chain)
-  * [Renderer - 渲染器](pages/b-concepts/4-renderers)
+  * [Error Handling - 错误处理](pages/b-concepts/3-5-error-handling)
+  * [Renderer &amp; Help - 渲染器与帮助](pages/b-concepts/4-renderers)
   * [Pipeline - 管线](pages/b-concepts/5-pipeline)
   * [ProgramCollect - 程序收集](pages/b-concepts/6-collection)
   * [Setup - 插件、构建](pages/b-concepts/7-setup)
   * [Hook - 钩子](pages/b-concepts/8-hook)
   * [Resource - 资源](pages/b-concepts/9-resource)
+  * [Testing - 测试](pages/b-concepts/10-testing)
+  * [Program, Flags & Config - 程序与配置](pages/b-concepts/11-program)
 * 进阶功能
   * 动态补全系统
     * [增加补全功能](pages/c-advanced/1-dyn-completion/0-guide)
