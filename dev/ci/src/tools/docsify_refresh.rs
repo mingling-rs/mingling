@@ -329,21 +329,39 @@ fn get_directory_display_name(dir_path: &Path, fallback: &str) -> String {
 }
 
 /// Numeric-aware comparison: `1-x` sorts before `10-x`, unnumbered last.
+///
+/// A dotted prefix is treated as a `(major, minor)` pair, so `3.5-x`
+/// sorts between `3-x` and `4-x`.
 fn natural_cmp(a: &str, b: &str) -> std::cmp::Ordering {
     extract_leading_number(a)
         .cmp(&extract_leading_number(b))
         .then_with(|| a.cmp(b))
 }
 
-/// The leading numeric prefix of a link's file stem, `usize::MAX` if absent.
-fn extract_leading_number(link: &str) -> usize {
-    if let Some(file_stem) = link.rsplit('/').next()
-        && let Some(num_end) = file_stem.find('-')
-        && let Ok(num) = file_stem[..num_end].parse::<usize>()
-    {
-        return num;
+/// Parses the leading numeric prefix of a link's file stem as `(major, minor)`.
+///
+/// Supports both dotted (`3.5-x`) and hyphenated (`3-5-x`) minor numbers, so
+/// `3.5-error-handling` and `3-5-error-handling` both sort between `3-chain`
+/// and `4-renderers`.
+///
+/// Returns `(u32::MAX, u32::MAX)` when the file has no numeric prefix.
+fn extract_leading_number(link: &str) -> (u32, u32) {
+    if let Some(file_stem) = link.rsplit('/').next() {
+        let mut hyphen_parts = file_stem.split('-');
+        if let Some(head) = hyphen_parts.next() {
+            let mut dot_parts = head.split('.');
+            if let (Some(major), dotted_minor) = (dot_parts.next(), dot_parts.next())
+                && let Ok(major) = major.parse::<u32>()
+            {
+                let minor = dotted_minor
+                    .and_then(|m| m.parse::<u32>().ok())
+                    .or_else(|| hyphen_parts.next().and_then(|m| m.parse::<u32>().ok()))
+                    .unwrap_or(0);
+                return (major, minor);
+            }
+        }
     }
-    usize::MAX
+    (u32::MAX, u32::MAX)
 }
 
 /// Recursively collects all `.md` files under a directory.
