@@ -4,6 +4,10 @@ This document records all changelog entries for Mingling starting from 0.7.0, ma
 
 # 0.7.0 (Unreleased)
 
+## Bugfix
+
+1. [`mingling`] [`osc94`] Only send OSC94 Clean state on drop when the guard is a support guard. [See details](dev/CHANGELOG-DETAILS.md#1-mingling-osc94-only-send-osc94-clean-state-on-drop-when-the-guard-is-a-support-guard)
+
 ## Feature
 
 1. [`mingling`] [`experimental`] Add an experimental feature gate. [See details](dev/CHANGELOG-DETAILS.md#1-mingling-experimental-add-an-experimental-feature-gate)
