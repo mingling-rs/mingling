@@ -238,7 +238,7 @@ jobs:
         run: cargo +nightly run --manifest-path dev/run/Cargo.toml --bin deploy-api-docs -- --docsrs
 
       - name: Install cargo-llvm-cov
-        run: cargo install --git https://github.com/Weicao-CatilGrass/cargo-llvm-cov cargo-llvm-cov
+        run: cargo install --locked cargo-llvm-cov --version 0.9.4
 
       - name: Run cov-test
         run: cargo run --manifest-path dev/run/Cargo.toml --bin cov-test

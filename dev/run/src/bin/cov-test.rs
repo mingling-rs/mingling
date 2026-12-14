@@ -1,16 +1,14 @@
 //! Coverage test generator for mingling.
 //!
-//! This script requires the **fork** of cargo-llvm-cov:
-//! <https://github.com/Weicao-CatilGrass/cargo-llvm-cov>
-//!
-//! The upstream `report` command cannot include binaries of non-workspace
-//! crates (examples and test crates) and unconditionally filters
-//! `tests`/`examples` source files. The fork adds two flags to fix this:
+//! This script requires cargo-llvm-cov 0.9.3 or later. The `report` command
+//! cannot include binaries of non-workspace crates (examples and test crates)
+//! and by default filters `tests`/`examples` source files. Upstream added two
+//! flags to address this:
 //!
 //! - `--object <PATH>`: include arbitrary binaries in the report
-//!   (upstream issue taiki-e/cargo-llvm-cov#367)
+//!   (taiki-e/cargo-llvm-cov#508)
 //! - `--include-examples`: stop filtering source files under the
-//!   `examples` directory (upstream issue taiki-e/cargo-llvm-cov#503)
+//!   `examples` directory (taiki-e/cargo-llvm-cov#509)
 //!
 //! The script itself does not use `--include-examples`; it passes
 //! `--no-default-ignore-filename-regex` and supplies its own filter so that
@@ -19,7 +17,7 @@
 //! Install it with:
 //!
 //! ```bash
-//! cargo install --git https://github.com/Weicao-CatilGrass/cargo-llvm-cov cargo-llvm-cov
+//! cargo install --locked cargo-llvm-cov --version 0.9.4
 //! ```
 
 use std::fs;
